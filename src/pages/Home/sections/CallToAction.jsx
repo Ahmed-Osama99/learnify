@@ -15,12 +15,12 @@ const CallToAction = () => {
           access to all courses with our Pro plan.
         </p>
         <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-          <Link to="/" className="cta-btn">
+          <Link to="/signup" className="cta-btn">
             Start Learning Free
             <FontAwesomeIcon icon={faArrowRight} />
           </Link>
           <Link
-            to="/"
+            to="/courses"
             className="rounded-full border-2 border-white/30 px-8 py-4 text-lg font-semibold text-white transition-all hover:border-white hover:bg-white/30"
           >
             Browse Courses

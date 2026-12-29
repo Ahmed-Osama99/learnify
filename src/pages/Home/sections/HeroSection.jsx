@@ -7,6 +7,7 @@ import {
 import { faClock } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
+import { HashLink } from "react-router-hash-link";
 
 const HeroSection = () => {
   return (
@@ -27,7 +28,7 @@ const HeroSection = () => {
         <div className="mx-auto max-w-3xl">
           <h1 className="font-display mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
             Learn Without Limits{" "}
-            <span className="text-gradient mt-2 block">Learnify</span>
+            <span className="text-gradient mt-2 block pb-2">Learnify</span>
           </h1>
           <p className="mt-6 text-lg text-primary-200 lg:text-xl">
             Master new skills with world-class instructors. Access thousands of
@@ -40,12 +41,13 @@ const HeroSection = () => {
             Explore Courses
             <FontAwesomeIcon icon={faArrowRight} />
           </Link>
-          <Link
-            to="/pricing"
+          <HashLink
+            smooth
+            to="/#pricing"
             className="rounded-full border-2 border-white/30 px-8 py-4 text-lg font-semibold text-white transition-all hover:border-white hover:bg-white/30"
           >
             View Pricing
-          </Link>
+          </HashLink>
         </div>
         {/* trust indicators */}
         <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-primary-200">

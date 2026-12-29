@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useClickOutside } from "../../hooks/useClickOutside.js";
@@ -26,6 +26,15 @@ const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
+  const navigate = useNavigate();
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const query = new FormData(e.currentTarget).get("q").trim();
+    if (!query) return;
+    navigate(`/courses?q=${encodeURIComponent(query)}`);
+    setIsSearchOpen(false);
+  };
 
   const toggleNavOpen = () => {
     setIsSideNavOpen((p) => !p);
@@ -179,19 +188,24 @@ const Navbar = () => {
             ref={searchRef}
             className={`mx-4 w-full max-w-2xl rounded-2xl bg-gray-300 p-4 dark:bg-gray-900`}
           >
-            <div className="relative">
+            <form className="relative" role="search" onSubmit={handleSearch}>
               <FontAwesomeIcon
                 icon={searchIcon}
                 className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
               />
               <input
-                type="text"
+                type="search"
+                name="q"
+                aria-label="Search courses"
                 className="w-full rounded-xl border border-gray-200 bg-gray-50 py-4 pr-4 pl-10 text-gray-900 placeholder:text-gray-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-50"
                 placeholder="Search courses, topics or instructors..."
                 autoFocus
               />
-            </div>
-            <div className="mt-4 flex flex-wrap gap-2">
+            </form>
+            <div
+              className="mt-4 flex flex-wrap gap-2"
+              onClick={(e) => e.target.closest("a") && setIsSearchOpen(false)}
+            >
               <span className="text-sm text-gray-500">Popular :</span>
               <Link to="/courses?q=python" className="small-card">
                 Python
@@ -199,7 +213,7 @@ const Navbar = () => {
               <Link to="/courses?q=react" className="small-card">
                 React
               </Link>
-              <Link to="/courses?q=machine-learning" className="small-card">
+              <Link to="/courses?q=machine%20learning" className="small-card">
                 Machine Learning
               </Link>
               <Link to="/courses?q=design" className="small-card">

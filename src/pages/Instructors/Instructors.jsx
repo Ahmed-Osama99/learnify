@@ -63,7 +63,7 @@ const Instructors = () => {
             Share your knowledge with millions of students around the world.
             Join our community of expert instructors.
           </p>
-          <Link to="/" className="cta-btn mx-auto mt-6 w-fit">
+          <Link to="/signup" className="cta-btn mx-auto mt-6 w-fit">
             Start Learning Free
             <FontAwesomeIcon icon={faArrowRight} />
           </Link>

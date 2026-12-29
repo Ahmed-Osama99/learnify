@@ -9,6 +9,15 @@ import googleIcon from "/src/google-svg.svg";
 const SignUp = () => {
   const [isPasswordVisiable, setIsPasswordVisiable] = useState(false);
 
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // no backend in this demo, so nothing is sent or stored
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    e.currentTarget.reset();
+    setIsSubmitted(true);
+  };
+
   const togglePassword = () => {
     setIsPasswordVisiable((p) => !p);
   };
@@ -30,7 +39,7 @@ const SignUp = () => {
               Create your account
             </h1>
             <p className="mt-2 text-gray-600">
-              Start learning from 2,500+ courses today
+              Start learning today
             </p>
           </div>
           {/* sign in form */}
@@ -54,7 +63,7 @@ const SignUp = () => {
               </span>
               <div className="h-px flex-1 bg-gray-400 dark:bg-gray-600"></div>
             </div>
-            <form>
+            <form onSubmit={handleSubmit}>
               {/* name input */}
               <div>
                 <label
@@ -66,7 +75,7 @@ const SignUp = () => {
                 <input
                   required
                   id="name"
-                  type="name"
+                  type="text"
                   name="name"
                   placeholder="Ahmed Osama"
                   className="mt-2 w-full rounded-xl border border-gray-400 px-4 py-3 focus:border-primary-500 dark:border-gray-700 dark:bg-gray-800"
@@ -106,11 +115,12 @@ const SignUp = () => {
                     name="password"
                     id="password"
                     className="mt-2 w-full rounded-xl border border-gray-400 px-4 py-3 focus:border-primary-500 dark:border-gray-700 dark:bg-gray-800"
+                    minLength={8}
                     placeholder="Enter your password"
                   />
                   <button
                     type="button"
-                    aria-label="Toggle password visability"
+                    aria-label="Toggle password visibility"
                     className="absolute top-5 right-4 text-gray-400 hover:text-gray-600 dark:text-gray-300"
                     onClick={togglePassword}
                   >
@@ -135,19 +145,23 @@ const SignUp = () => {
                   className="ms-2 text-sm font-medium text-gray-500 dark:text-gray-400"
                 >
                   I agree to the{" "}
-                  <Link className="text-primary-600" to="/terms">
-                    Terms of Service
-                  </Link>{" "}
+                  Terms of Service{" "}
                   and{" "}
-                  <Link className="text-primary-600" to="/policy">
-                    Privacy Policy
-                  </Link>{" "}
+                  Privacy Policy{" "}
                 </label>
               </div>
               {/* Submit */}
               <button className="primary-btn" type="submit">
                 Create Account
               </button>
+              {isSubmitted && (
+                <p
+                  role="status"
+                  className="mt-4 text-center text-sm text-gray-600 dark:text-gray-400"
+                >
+                  This is a demo, so no account was used or created.
+                </p>
+              )}
             </form>
           </div>
           {/* sign in*/}

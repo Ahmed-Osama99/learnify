@@ -39,25 +39,27 @@ const BestInstructors = () => {
             passionate about sharing their knowledge.
           </p>
         </div>
-        {isLoading && (
-          <p className="mt-10 text-center text-xl font-bold">
-            Loading Instructors...
-          </p>
-        )}
         {error && (
           <p className="mt-10 text-center text-xl font-bold">Error: {error}</p>
         )}
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {isLoading &&
+            Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-80 animate-pulse rounded-3xl bg-white dark:bg-gray-800"
+              ></div>
+            ))}
           {instructors &&
             instructors.map((instructor) => (
               <InstructorCard key={instructor.id} instructor={instructor} />
             ))}
         </div>
         <Link
-          to="/"
+          to="/instructors"
           className="mx-auto mt-12 flex w-fit items-center gap-2 text-sm text-primary-600 dark:text-primary-400"
         >
-          View All Courses
+          View All Instructors
           <FontAwesomeIcon icon={faArrowRight} size="sm" />
         </Link>
       </div>

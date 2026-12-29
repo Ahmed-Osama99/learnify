@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
+import { HashLink } from "react-router-hash-link";
 import { getAllCategories } from "/src/services/courseService.js";
 import useFetch from "/src/hooks/useFetch";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
 import {
-  faApple,
-  faGooglePlay,
   faInstagram,
   faLinkedin,
   faXTwitter,
@@ -55,7 +54,7 @@ const Footer = () => {
               <FontAwesomeIcon icon={faYoutube} />
             </a>
             <a
-              href="https://instgram.com"
+              href="https://instagram.com"
               className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-300 text-gray-700 transition-colors hover:bg-primary-200 hover:text-primary-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-primary-950/30 dark:hover:text-primary-400"
             >
               <FontAwesomeIcon icon={faInstagram} />
@@ -69,7 +68,7 @@ const Footer = () => {
               {categoryData?.map((cat) => (
                 <Link
                   key={cat.name}
-                  to={`/courses?category=${cat.name}`}
+                  to={`/courses?category=${encodeURIComponent(cat.name)}`}
                   className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
                 >
                   {cat.name}
@@ -80,73 +79,37 @@ const Footer = () => {
           <div className="flex flex-col gap-3">
             <h3>Company</h3>
             <Link
-              to="/"
+              to="/about"
               className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
             >
-              About Us
+              About
             </Link>
             <Link
-              to="/"
+              to="/instructors"
               className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
             >
-              Become an Instructor
+              Instructors
             </Link>
-            <Link
-              to="/"
+            <HashLink
+              to="/#pricing"
               className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
             >
-              Careers
-            </Link>
-            <Link
-              to="/"
-              className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
-            >
-              Blog
-            </Link>
-            <Link
-              to="/"
-              className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
-            >
-              Press
-            </Link>
-            <Link
-              to="/"
-              className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
-            >
-              Contact{" "}
-            </Link>
+              Pricing
+            </HashLink>
           </div>
           <div className="flex flex-col gap-3">
-            <h3>Support</h3>
+            <h3>Account</h3>
             <Link
-              to="/"
+              to="/login"
               className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
             >
-              Help Center{" "}
+              Sign In
             </Link>
             <Link
-              to="/"
+              to="/signup"
               className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
             >
-              FAQs{" "}
-            </Link>
-            <Link
-              to="/"
-              className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
-            >
-              Terms of Service{" "}
-            </Link>
-            <Link
-              to="/"
-              className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
-            >
-              Privacy Policy{" "}
-            </Link>
-            <Link
-              to="/"
-              className="text-gray-600 hover:text-primary-600 dark:text-gray-400"
-            >
-              Accessability{" "}
+              Create Account
             </Link>
           </div>
         </div>
@@ -154,24 +117,8 @@ const Footer = () => {
       {/* copy rights */}
       <div className="border-t border-gray-300 dark:border-gray-700">
         <div className="container flex flex-wrap items-center justify-center gap-6 py-6 text-center text-sm text-gray-500 sm:justify-between dark:text-gray-400">
-          <p className="">@ 2026 Learnify. All Rights reserved</p>
-          <p className="flex items-center gap-3">
-            Available on:
-            <a
-              href="#"
-              className="rounded-lg bg-gray-900 px-2 py-1 text-gray-50 dark:bg-gray-800"
-            >
-              <FontAwesomeIcon icon={faApple} className="mr-1" />
-              iOS
-            </a>
-            <a
-              href="#"
-              className="rounded-lg bg-gray-900 px-2 py-1 text-gray-50 dark:bg-gray-800"
-            >
-              <FontAwesomeIcon icon={faGooglePlay} className="mr-1" />
-              Android
-            </a>
-          </p>
+          <p className="">© 2026 Learnify. All Rights reserved</p>
+          <p>Portfolio demo. Courses, reviews and numbers are sample data.</p>
         </div>
       </div>
     </footer>
