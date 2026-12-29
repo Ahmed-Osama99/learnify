@@ -58,7 +58,7 @@ const Testimonials = () => {
               <img
                 src="/images/instructors/michael.jpg"
                 className="h-10 w-10 rounded-full"
-                alt="Michael"
+                alt="Alex Thompson"
               />
               <p className="gap1 flex flex-col">
                 <span className="text-gray-100">Alex Thompson</span>
@@ -108,7 +108,7 @@ const Testimonials = () => {
               <img
                 src="/images/instructors/sarah.jpg"
                 className="h-10 w-10 rounded-full"
-                alt="Michael"
+                alt="Maria Garcia"
               />
               <p className="gap1 flex flex-col">
                 <span className="text-gray-100">Maria Garcia</span>
@@ -158,7 +158,7 @@ const Testimonials = () => {
               <img
                 src="/images/instructors/david.jpg"
                 className="h-10 w-10 rounded-full"
-                alt="Michael"
+                alt="James Wilson"
               />
               <p className="gap1 flex flex-col">
                 <span className="text-gray-100">James Wilson</span>

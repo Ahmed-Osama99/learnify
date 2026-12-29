@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 
@@ -42,11 +43,12 @@ const PricingCard = ({ plan, isYearly }) => {
           </li>
         ))}
       </ul>
-      <button
-        className={`mt-8 w-full cursor-pointer rounded-full py-4 font-semibold transition ${plan.highlighted ? "primary-btn" : "border-2 border-gray-300 hover:border-gray-400 hover:bg-gray-200/50 dark:border-gray-700 dark:hover:border-gray-600 dark:hover:bg-gray-800"}`}
+      <Link
+        to={plan.buttonPath}
+        className={`mt-8 block w-full cursor-pointer text-center rounded-full py-4 font-semibold transition ${plan.highlighted ? "primary-btn" : "border-2 border-gray-300 hover:border-gray-400 hover:bg-gray-200/50 dark:border-gray-700 dark:hover:border-gray-600 dark:hover:bg-gray-800"}`}
       >
         {plan.buttonText}
-      </button>
+      </Link>
     </div>
   );
 };

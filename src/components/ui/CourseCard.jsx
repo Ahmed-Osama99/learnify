@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSignal, faStar } from "@fortawesome/free-solid-svg-icons";
 import { faCirclePlay } from "@fortawesome/free-regular-svg-icons";
+import { getFinalPrice } from "/src/utils/coursePrice";
 
 const CourseCard = ({ course }) => {
   // this formatter will display numbers (5000) => (5K)
   const formatter = Intl.NumberFormat("en", { notation: "compact" });
   return (
     <Link
-      to="/"
+      to={`/courses/${course.id}`}
       className="group overflow-hidden rounded-2xl border border-gray-300 bg-white shadow-sm transition duration-500 hover:-translate-y-1 dark:border-gray-800 dark:bg-gray-900"
     >
       <div className="image-box relative overflow-hidden">
@@ -20,9 +21,11 @@ const CourseCard = ({ course }) => {
         <span className="badge-plink absolute top-3 left-3 w-24 rounded-full bg-amber-500 px-2.5 py-1 text-center text-xs font-bold text-white uppercase">
           bestseller
         </span>
-        <span className="absolute top-12 left-3 w-24 rounded-full bg-red-500 px-2.5 py-1 text-center text-xs font-bold text-white uppercase">
-          {course.discount}% off
-        </span>
+        {course.discount > 0 && (
+          <span className="absolute top-12 left-3 w-24 rounded-full bg-red-500 px-2.5 py-1 text-center text-xs font-bold text-white uppercase">
+            {course.discount}% off
+          </span>
+        )}
         <span className="absolute right-3 bottom-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-medium text-white">
           {course.hoursCount} hours
         </span>
@@ -76,7 +79,7 @@ const CourseCard = ({ course }) => {
           ) : (
             <>
               <p className="text-lg font-semibold">
-                ${Math.floor((course.price * course.discount) / 100)}
+                ${getFinalPrice(course)}
               </p>
               <p className="text-sm text-gray-600 line-through dark:text-gray-500">
                 {" "}

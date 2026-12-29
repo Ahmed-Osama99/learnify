@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { getMostEnrolledCourses } from "/src/services/courseService";
 import CourseCard from "/src/components/ui/CourseCard";
+import CourseCardSkeleton from "/src/components/layout/CourseCardSkeleton";
 import useFetch from "/src/hooks/useFetch";
 
 const PopularCourses = () => {
@@ -23,22 +24,22 @@ const PopularCourses = () => {
             students worldwide.
           </p>
           <Link
-            to="/"
+            to="/courses"
             className="mt-4 flex items-center gap-2 text-sm text-primary-600 dark:text-primary-400"
           >
             View All Courses
             <FontAwesomeIcon icon={faArrowRight} size="sm" />
           </Link>
         </div>
-        {isLoading && (
-          <p className="mt-10 text-center text-xl font-bold">
-            Loading courses...
-          </p>
-        )}
         {error && (
           <p className="mt-10 text-center text-xl font-bold">Error: {error}</p>
         )}
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* skeletons keep the page height steady, so /#pricing lands right */}
+          {isLoading &&
+            Array.from({ length: 4 }).map((_, i) => (
+              <CourseCardSkeleton key={i} />
+            ))}
           {courses &&
             courses.map((course) => (
               <CourseCard key={course.id} course={course} />

@@ -1,7 +1,7 @@
 [
   {
     "id": "web-camp",
-    "title": "The Complete Web Development Bootcamp 2032",
+    "title": "The Complete Web Development Bootcamp 2026",
     "category": "Web Development",
     "instructor": "Sarah Johnson",
     "review": { "stars": 4.8, "count": "46K" },
@@ -46,7 +46,7 @@
   },
   {
     "id": "aws",
-    "title": "AWS Certified Solutions Architect 2032",
+    "title": "AWS Certified Solutions Architect 2026",
     "category": "Cloud & DevOps",
     "instructor": "David Kim",
     "review": { "stars": 4.8, "count": "25K" },
@@ -181,7 +181,7 @@
   },
   {
     "id": "typescript",
-    "title": "Understanding TypeScript – 2032 Edition",
+    "title": "Understanding TypeScript – 2026 Edition",
     "category": "Web Development",
     "instructor": "Ryan Cooper",
     "review": { "stars": 4.8, "count": "17K" },
@@ -196,7 +196,7 @@
   },
   {
     "id": "angular",
-    "title": "Angular – The Complete Guide (2032 Edition)",
+    "title": "Angular – The Complete Guide (2026 Edition)",
     "category": "Web Development",
     "instructor": "Sophia Martinez",
     "review": { "stars": 4.6, "count": "23K" },

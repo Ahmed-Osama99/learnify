@@ -9,6 +9,15 @@ import googleIcon from "/src/google-svg.svg";
 const SignIn = () => {
   const [isPasswordVisiable, setIsPasswordVisiable] = useState(false);
 
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // no backend in this demo, so nothing is sent or stored
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    e.currentTarget.reset();
+    setIsSubmitted(true);
+  };
+
   const togglePassword = () => {
     setIsPasswordVisiable((p) => !p);
   };
@@ -35,7 +44,7 @@ const SignIn = () => {
           </div>
           {/* sign in form */}
           <div className="mt-8 rounded-2xl border border-gray-400 p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <form>
+            <form onSubmit={handleSubmit}>
               {/* email input */}
               <div>
                 <label
@@ -80,7 +89,7 @@ const SignIn = () => {
                   />
                   <button
                     type="button"
-                    aria-label="Toggle password visability"
+                    aria-label="Toggle password visibility"
                     className="absolute top-5 right-4 text-gray-400 hover:text-gray-600 dark:text-gray-300"
                     onClick={togglePassword}
                   >
@@ -109,6 +118,14 @@ const SignIn = () => {
               <button className="primary-btn" type="submit">
                 Sign In
               </button>
+              {isSubmitted && (
+                <p
+                  role="status"
+                  className="mt-4 text-center text-sm text-gray-600 dark:text-gray-400"
+                >
+                  This is a demo, so no account was used or created.
+                </p>
+              )}
             </form>
             {/* Divider */}
             <div className="my-6 flex items-center">

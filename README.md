@@ -1,16 +1,26 @@
-# React + Vite
+# Learnify
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A front-end demo of an online course platform, built with React and Tailwind CSS.
 
-Currently, two official plugins are available:
+**Live demo:** https://learnify-pied-rho.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Course list with category, level, price and search filters
+- Course details page for every course
+- Light and dark mode
+- Responsive layout
+- Loading, error and empty states
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The courses, instructors, reviews and numbers are sample data in `public/data`. There is no backend, so the sign-in and sign-up forms don't send or store anything.
 
-## Expanding the ESLint configuration
+## Built with
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19, React Router 7, Tailwind CSS 4, Vite, deployed on Vercel.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```

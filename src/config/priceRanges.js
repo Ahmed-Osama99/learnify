@@ -8,6 +8,6 @@ export const PRICE_RANGE = [
 export const PRICE_MAP = new Map([
   ["free", (p) => p === 0],
   ["un50", (p) => p > 0 && p < 50],
-  ["mid", (p) => p >= 50 && p <= 100],
+  ["mid", (p) => p >= 50 && p < 100],
   ["high", (p) => p >= 100],
 ]);

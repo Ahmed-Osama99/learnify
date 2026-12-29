@@ -16,6 +16,7 @@ const plansData = [
       "Mobile app access",
     ],
     buttonText: "Start Free",
+    buttonPath: "/signup",
     highlighted: false,
   },
   {
@@ -33,6 +34,7 @@ const plansData = [
       "Ad-free experience",
     ],
     buttonText: "Start Pro Trial",
+    buttonPath: "/signup",
     highlighted: true,
   },
   {
@@ -51,6 +53,7 @@ const plansData = [
       "Dedicated account manager",
     ],
     buttonText: "Contact Sales",
+    buttonPath: "/about",
     highlighted: false,
   },
 ];
