@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const useFetch = (fetchFn, param) => {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -27,8 +28,11 @@ const useFetch = (fetchFn, param) => {
     return () => {
       cancelled = true;
     };
-  }, [fetchFn, param]);
-  return { data, isLoading, error };
+  }, [fetchFn, param, attempt]);
+
+  const refetch = useCallback(() => setAttempt((n) => n + 1), []);
+
+  return { data, isLoading, error, refetch };
 };
 
 export default useFetch;

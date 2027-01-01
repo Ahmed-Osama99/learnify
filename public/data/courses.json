@@ -1,6 +1,7 @@
 [
   {
     "id": "web-camp",
+    "bestseller": true,
     "title": "The Complete Web Development Bootcamp 2026",
     "category": "Web Development",
     "instructor": "Sarah Johnson",
@@ -61,6 +62,7 @@
   },
   {
     "id": "javascript",
+    "bestseller": true,
     "title": "JavaScript: The Complete Guide (ES6+)",
     "category": "Web Development",
     "instructor": "Alex Turner",
@@ -76,6 +78,7 @@
   },
   {
     "id": "react",
+    "bestseller": true,
     "title": "React – The Complete Guide (incl. Hooks, Redux)",
     "category": "Web Development",
     "instructor": "Lisa Park",
@@ -226,6 +229,7 @@
   },
   {
     "id": "git-github",
+    "bestseller": true,
     "title": "Git & GitHub – The Complete Developer's Guide",
     "category": "Developer Tools",
     "instructor": "Anna Lee",

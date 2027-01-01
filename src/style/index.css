@@ -118,17 +118,20 @@ section {
   @apply bg-rose-100 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400;
 }
 /* Animations */
-.badge-plink {
-  animation: badge-plink 2s ease-in-out infinite;
+.filter-drawer::backdrop {
+  background-color: rgb(34 34 34 / 0.6);
 }
-@keyframes badge-plink {
-  0%,
-  100% {
-    opacity: 1;
+.filter-drawer[open] {
+  animation: drawer-in 200ms ease-out;
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
   }
-  50% {
-    opacity: 0.8;
-  }
+}
+/* keep the page behind the drawer still */
+html:has(.filter-drawer[open]) {
+  overflow: hidden;
 }
 .play-button:hover {
   animation: play-button 1.5s infinite;
@@ -146,5 +149,18 @@ section {
   100% {
     transform: scale(1);
     box-shadow: 0 0 #6366f100;
+  }
+}
+
+/* Respect the "reduce motion" system setting everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

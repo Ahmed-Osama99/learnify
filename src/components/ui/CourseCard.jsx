@@ -10,7 +10,7 @@ const CourseCard = ({ course }) => {
   return (
     <Link
       to={`/courses/${course.id}`}
-      className="group overflow-hidden rounded-2xl border border-gray-300 bg-white shadow-sm transition duration-500 hover:-translate-y-1 dark:border-gray-800 dark:bg-gray-900"
+      className="group overflow-hidden rounded-2xl border border-gray-300 bg-white shadow-sm transition duration-200 hover:-translate-y-1 active:scale-[0.98] dark:border-gray-800 dark:bg-gray-900"
     >
       <div className="image-box relative overflow-hidden">
         <img
@@ -18,14 +18,18 @@ const CourseCard = ({ course }) => {
           alt={`${course.id} image`}
           className="transform transition duration-500 group-hover:scale-105"
         />
-        <span className="badge-plink absolute top-3 left-3 w-24 rounded-full bg-amber-500 px-2.5 py-1 text-center text-xs font-bold text-white uppercase">
-          bestseller
-        </span>
-        {course.discount > 0 && (
-          <span className="absolute top-12 left-3 w-24 rounded-full bg-red-500 px-2.5 py-1 text-center text-xs font-bold text-white uppercase">
-            {course.discount}% off
-          </span>
-        )}
+        <div className="absolute top-3 left-3 flex w-24 flex-col gap-2 text-center text-xs font-bold text-white uppercase">
+          {course.bestseller && (
+            <span className="rounded-full bg-amber-700 px-2.5 py-1">
+              bestseller
+            </span>
+          )}
+          {course.discount > 0 && (
+            <span className="rounded-full bg-red-600 px-2.5 py-1">
+              {course.discount}% off
+            </span>
+          )}
+        </div>
         <span className="absolute right-3 bottom-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-medium text-white">
           {course.hoursCount} hours
         </span>
@@ -78,9 +82,7 @@ const CourseCard = ({ course }) => {
             <p>Free</p>
           ) : (
             <>
-              <p className="text-lg font-semibold">
-                ${getFinalPrice(course)}
-              </p>
+              <p className="text-lg font-semibold">${getFinalPrice(course)}</p>
               <p className="text-sm text-gray-600 line-through dark:text-gray-500">
                 {" "}
                 ${course.price}

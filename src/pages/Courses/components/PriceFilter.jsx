@@ -1,40 +1,31 @@
-import { useState } from "react";
-import { PRICE_RANGE, PRICE_MAP } from "/src/config/priceRanges";
+import { PRICE_RANGE } from "/src/config/priceRanges";
 
-const PriceFilter = ({ onPriceChange }) => {
-  const [selected, setSelected] = useState([]);
-
-  const toggle = (id) => {
-    const newIds = selected.includes(id)
-      ? selected.filter((s) => s !== id)
-      : [...selected, id];
-
-    setSelected(newIds);
-    onPriceChange?.(newIds);
-  };
+const PriceFilter = ({ selected, onChange }) => {
+  const toggle = (id) =>
+    onChange(
+      selected.includes(id)
+        ? selected.filter((s) => s !== id)
+        : [...selected, id],
+    );
 
   return (
-    <div className="space-y-1.5">
-      <h3 className="my-2 text-lg font-bold">Price</h3>{" "}
+    <fieldset>
+      <legend className="my-2 text-lg font-bold">Price</legend>
       {PRICE_RANGE.map((range) => (
         <label
           key={range.id}
-          htmlFor={range.id}
-          className="flex items-center gap-2"
+          className="flex cursor-pointer items-center gap-2 rounded-lg py-1.5 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
         >
           <input
             type="checkbox"
-            name={range.label}
-            id={range.id}
+            className="h-4 w-4 accent-primary-600"
             checked={selected.includes(range.id)}
             onChange={() => toggle(range.id)}
           />
-          <span className="text-sm text-gray-600 dark:text-gray-400">
-            {range.label}
-          </span>
+          {range.label}
         </label>
       ))}
-    </div>
+    </fieldset>
   );
 };
 
