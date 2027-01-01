@@ -5,11 +5,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSliders } from "@fortawesome/free-solid-svg-icons";
 import PageIntro from "/src/components/ui/PageIntro";
 import CourseCard from "/src/components/ui/CourseCard";
+import LoadError from "/src/components/ui/LoadError";
+import ResultsMessage from "/src/components/ui/ResultsMessage";
 import CourseCardSkeleton from "/src/components/layout/CourseCardSkeleton";
 import ActiveFilters from "./components/ActiveFilters";
 import FilterControls from "./components/FilterControls";
 import FilterDrawer from "./components/FilterDrawer";
-import ResultsMessage from "./components/ResultsMessage";
 import { countByCategory, getAllCourses } from "/src/services/courseService.js";
 import useFetch from "/src/hooks/useFetch";
 import {
@@ -70,10 +71,6 @@ const Courses = () => {
   };
   const clearFilters = () => {
     navigate("/courses");
-    focusResults();
-  };
-  const retry = () => {
-    refetch();
     focusResults();
   };
 
@@ -139,15 +136,7 @@ const Courses = () => {
                 ))}
               </div>
             )}
-            {error && (
-              <ResultsMessage
-                role="alert"
-                title="We couldn't load the courses"
-                text="Check your connection, then try again."
-                actionLabel="Try again"
-                onAction={retry}
-              />
-            )}
+            {error && <LoadError what="courses" onRetry={refetch} />}
             {courses && visibleCourses.length === 0 && (
               <ResultsMessage
                 title="No courses match"

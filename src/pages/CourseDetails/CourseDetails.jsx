@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSignal, faStar } from "@fortawesome/free-solid-svg-icons";
 import { faCirclePlay, faClock } from "@fortawesome/free-regular-svg-icons";
 import PageIntro from "/src/components/ui/PageIntro";
+import LoadError from "/src/components/ui/LoadError";
 import NotFound from "/src/pages/NotFound/NotFound";
 import { getCourseById } from "/src/services/courseService.js";
 import useFetch from "/src/hooks/useFetch";
@@ -11,12 +12,23 @@ import { getFinalPrice } from "/src/utils/coursePrice";
 
 const CourseDetails = () => {
   const { courseId } = useParams();
-  const { data: course, error, isLoading } = useFetch(getCourseById, courseId);
+  const {
+    data: course,
+    error,
+    isLoading,
+    refetch,
+  } = useFetch(getCourseById, courseId);
 
   if (isLoading || error) {
     return (
-      <main className="container min-h-screen py-24 text-center text-xl font-bold">
-        {error ? `Error: ${error}` : "Loading course..."}
+      <main tabIndex={-1} className="container min-h-screen py-24 outline-none">
+        {error ? (
+          <LoadError what="course" onRetry={refetch} />
+        ) : (
+          <p role="status" className="text-center text-xl font-bold">
+            Loading course...
+          </p>
+        )}
       </main>
     );
   }

@@ -2,31 +2,21 @@ import { getAllInstructors } from "/src/services/instructorService";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import { useEffect, useState } from "react";
+import useFetch from "/src/hooks/useFetch";
 import InstructorCard from "/src/components/ui/InstructorCard";
+import LoadError from "/src/components/ui/LoadError";
 
 const BestInstructors = () => {
-  const [instructors, setInstructors] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const {
+    data: instructors,
+    error,
+    isLoading,
+    refetch,
+  } = useFetch(getAllInstructors);
 
-  useEffect(() => {
-    const getInstructors = async () => {
-      try {
-        const data = await getAllInstructors();
-        setInstructors(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    getInstructors();
-  }, []);
   return (
     <section className="bg-gray-200 dark:bg-gray-900/50">
-      <div className="container text-center">
+      <div tabIndex={-1} className="container text-center outline-none">
         <div>
           <h3 className="font-semibold text-primary-600 uppercase">
             Expert Instructors
@@ -39,9 +29,7 @@ const BestInstructors = () => {
             passionate about sharing their knowledge.
           </p>
         </div>
-        {error && (
-          <p className="mt-10 text-center text-xl font-bold">Error: {error}</p>
-        )}
+        {error && <LoadError what="instructors" onRetry={refetch} />}
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {isLoading &&
             Array.from({ length: 4 }).map((_, i) => (
