@@ -7,6 +7,8 @@ import {
   faDatabase,
   faCloud,
   faCodeBranch,
+  faShieldHalved,
+  faLink,
 } from "@fortawesome/free-solid-svg-icons";
 
 // titles must match the "category" values in public/data/courses.json
@@ -66,5 +68,19 @@ export const CATEGORIES = [
     title: "Developer Tools",
     styleClass: "cat-photo",
     desc: "Work better with Git and GitHub",
+  },
+  {
+    id: "cat-security",
+    icon: faShieldHalved,
+    title: "Cybersecurity",
+    styleClass: "cat-uiux",
+    desc: "Protect networks, systems and data",
+  },
+  {
+    id: "cat-blockchain",
+    icon: faLink,
+    title: "Blockchain",
+    styleClass: "cat-business",
+    desc: "Build smart contracts and Web3 apps",
   },
 ];

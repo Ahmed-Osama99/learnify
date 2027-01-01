@@ -2,7 +2,7 @@ import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
 
-const CategoryCard = ({ icon, title, desc, courseNum, iconStyle,path }) => {
+const CategoryCard = ({ icon, title, desc, courseNum, iconStyle, path }) => {
   return (
     <Link
       to={path}
@@ -20,7 +20,9 @@ const CategoryCard = ({ icon, title, desc, courseNum, iconStyle,path }) => {
       <p className="text-sm text-gray-500 dark:text-gray-400">{desc}</p>
       {/* Number of courses */}
       <p className="mt-4 flex items-center gap-2 text-sm text-primary-600 dark:text-primary-400">
-        {courseNum ? `${courseNum} courses` : "View courses"}{" "}
+        {courseNum
+          ? `${courseNum} ${courseNum === 1 ? "course" : "courses"}`
+          : "View courses"}{" "}
         <FontAwesomeIcon icon={faArrowRight} size="sm" />
       </p>
     </Link>

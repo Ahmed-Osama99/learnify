@@ -3,15 +3,21 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { getMostEnrolledCourses } from "/src/services/courseService";
 import CourseCard from "/src/components/ui/CourseCard";
+import LoadError from "/src/components/ui/LoadError";
 import CourseCardSkeleton from "/src/components/layout/CourseCardSkeleton";
 import useFetch from "/src/hooks/useFetch";
 
 const PopularCourses = () => {
-  const { data: courses, error, isLoading } = useFetch(getMostEnrolledCourses);
+  const {
+    data: courses,
+    error,
+    isLoading,
+    refetch,
+  } = useFetch(getMostEnrolledCourses);
 
   return (
     <section className="bg-gray-200 dark:bg-gray-900">
-      <div className="container">
+      <div tabIndex={-1} className="container outline-none">
         <div>
           <h3 className="font-semibold text-primary-600 uppercase">
             Featured Courses
@@ -31,9 +37,7 @@ const PopularCourses = () => {
             <FontAwesomeIcon icon={faArrowRight} size="sm" />
           </Link>
         </div>
-        {error && (
-          <p className="mt-10 text-center text-xl font-bold">Error: {error}</p>
-        )}
+        {error && <LoadError what="courses" onRetry={refetch} />}
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {/* skeletons keep the page height steady, so /#pricing lands right */}
           {isLoading &&

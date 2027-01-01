@@ -13,9 +13,11 @@ const PageIntro = ({ pageName, pageTitle, pageDesc }) => {
         <h1 className="font-display mt-6 text-4xl font-bold lg:text-5xl">
           {pageTitle}
         </h1>
-        <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-          {pageDesc}
-        </p>
+        {pageDesc && (
+          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+            {pageDesc}
+          </p>
+        )}
       </div>
     </section>
   );

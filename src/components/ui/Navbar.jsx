@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useClickOutside } from "../../hooks/useClickOutside.js";
@@ -27,12 +27,16 @@ const Navbar = () => {
   const searchRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
 
   const handleSearch = (e) => {
     e.preventDefault();
     const query = new FormData(e.currentTarget).get("q").trim();
     if (!query) return;
-    navigate(`/courses?q=${encodeURIComponent(query)}`);
+    // searching from the courses page keeps the filters already chosen
+    const params = new URLSearchParams(pathname === "/courses" ? search : "");
+    params.set("q", query);
+    navigate(`/courses?${params}`);
     setIsSearchOpen(false);
   };
 
@@ -69,7 +73,7 @@ const Navbar = () => {
                 className="text-white"
               />
             </div>
-            <span className="font-display text-lg font-bold text-gray-900 md:text-xl dark:text-white">
+            <span className="font-display text-lg font-bold text-gray-900 max-[359px]:sr-only md:text-xl dark:text-white">
               Learnify
             </span>
           </Link>
